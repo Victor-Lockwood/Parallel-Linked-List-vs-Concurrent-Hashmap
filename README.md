@@ -14,3 +14,18 @@ and its non-blocking nature made it so that I could not implement try-finally bl
 Results were surprising.  Consistently, the linked list seemed to do better than the ConcurrentHashMap, though the gap wasn't significant.
 Below are the results, using a combination of workers and threads.  Throughput is presented in ops/µs.  For Gee,
 I included a couple Perfbar screenshots to show the benchmark was doing something.
+
+## Results - Gee
+![results for server Gee](Gee.png)
+
+### Perfbar
+![perfbar readings](perf.png)
+
+## Results - Rho
+![results for server Rho](Rho.png)
+
+## Conclusions
+Note that both had performance hits when the number of workers increased, likely due to increased contention
+for writes. The results seem to point to the linked list as being the more performant structure to use, though I would say performance gains
+are negligible.  I would still go with ConcurrentHashMap, due to the listed issues with the linked list and locking scheme, as well as the fact
+that the built-in data structure is tried-and-true. 
