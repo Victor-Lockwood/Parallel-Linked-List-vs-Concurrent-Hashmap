@@ -19,6 +19,7 @@ I included a couple Perfbar screenshots to show the benchmark was doing somethin
 ![results for server Gee](Gee.png)
 
 ### Perfbar
+These show how many cores are used at a time.  The same would be the case for Rho - this is just a sanity check.
 ![perfbar readings](perf.png)
 
 ## Results - Rho
